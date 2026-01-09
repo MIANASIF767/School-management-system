@@ -1,0 +1,230 @@
+/* index.css - Enhanced with Better Color Schemes */
+
+@import "tailwindcss";
+
+/* ==================== SHARED ENHANCEMENTS ==================== */
+
+/* CSS Variables for Consistent Theming */
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #1e40af;
+  --success-color: #059669;
+  --warning-color: #d97706;
+  --danger-color: #dc2626;
+  --info-color: #0891b2;
+}
+
+/* Font sizes with better line heights */
+.text-size-small {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.text-size-medium {
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+
+.text-size-large {
+  font-size: 1.125rem;
+  line-height: 2rem;
+}
+
+.text-size-xlarge {
+  font-size: 1.25rem;
+  line-height: 2rem;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, 
+              border-color 0.2s ease, 
+              color 0.2s ease,
+              box-shadow 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* Custom scrollbar for better visibility */
+.light ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 5px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+  border: 2px solid #f1f5f9;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 5px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 5px;
+  border: 2px solid #1e293b;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.dark *:focus {
+  outline: 2px solid #60a5fa;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  .card, .modal-content {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Loading states */
+.loading {
+  background: linear-gradient(90deg, 
+    #f8fafc 25%, 
+    #f1f5f9 50%, 
+    #f8fafc 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+.dark .loading {
+  background: linear-gradient(90deg, 
+    #1e293b 25%, 
+    #334155 50%, 
+    #1e293b 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Gradient backgrounds for cards */
+.gradient-card {
+  background: linear-gradient(135deg, 
+    #f8fafc 0%, 
+    #ffffff 100%);
+  border: 1px solid #e5e7eb;
+}
+
+.dark .gradient-card {
+  background: linear-gradient(135deg, 
+    #1e293b 0%, 
+    #0f172a 100%);
+  border: 1px solid #334155;
+}
+
+/* Hover effects for interactive elements */
+.interactive-element {
+  transition: all 0.2s ease;
+}
+
+.interactive-element:hover {
+  transform: translateY(-0.125rem);
+}
+
+/* Enhanced focus for form elements */
+.form-element:focus {
+  box-shadow: 0 0 0 2px;
+}
+
+.light .form-element:focus {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.dark .form-element:focus {
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.3);
+}
+
+/* Text utilities for better readability */
+.text-readable {
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+.text-heading {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Container padding utilities */
+.container-padding {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-padding {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Section spacing */
+.section-spacing {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .section-spacing {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Selection colors */
+::selection {
+  background-color: rgba(37, 99, 235, 0.2);
+  color: #111827;
+}
+
+.dark ::selection {
+  background-color: rgba(96, 165, 250, 0.3);
+  color: #f1f5f9;
+}
